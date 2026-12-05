@@ -81,14 +81,14 @@ def build_score_table_rows(num_turns: int = 20) -> str:
               <td class="col-play"></td>
               <td class="col-score">
                 <div class="score-cell">
-                  <div class="score-top"><span class="plus5">+5</span></div>
+                  <div class="score-top"></div>
                   <div class="score-bottom"></div>
                 </div>
               </td>
               <td class="col-num">{turn}</td>
               <td class="col-score">
                 <div class="score-cell">
-                  <div class="score-top"><span class="plus5">+5</span></div>
+                  <div class="score-top"></div>
                   <div class="score-bottom"></div>
                 </div>
               </td>
@@ -125,18 +125,9 @@ def generate_html() -> str:
         ["A", "A", "A", "E", "E", "E", "E", "I", "I", "I", "O", "O", "O", "U", "U"],
     ]
 
-    # Arrange the 11 power tiles with blanks on the left, S and JQXZ in the middle, and K on the right.
-    power_blanks = [
-        ["?"],
-        ["?"],
-    ]
-    power_letters = [
-        ["S", "S", "S", "S"],
-        ["J", "Q", "X", "Z"],
-    ]
-    power_k = [
-        ["K"],
-    ]
+    # Arrange the 11 power tiles in two centered rows: SSSS?? on top and JKQXZ on the bottom.
+    power_row_1 = ["S", "S", "S", "S", "?", "?"]
+    power_row_2 = ["J", "K", "Q", "X", "Z"]
 
     # Arrange the 47 consonants in two rows, grouped by tile value (1 to 4 points).
     cons_4 = [
@@ -157,7 +148,7 @@ def generate_html() -> str:
     ]
 
     # Verify that the tile grids contain all 100 standard English Scrabble tiles.
-    all_grids = [vowels_grid, power_blanks, power_letters, power_k, cons_4, cons_3, cons_2, cons_1]
+    all_grids = [vowels_grid, [power_row_1, power_row_2], cons_4, cons_3, cons_2, cons_1]
     tile_count = sum(1 for g in all_grids for r in g for ch in r if ch)
     assert tile_count == 100, f"Expected 100 tiles, got {tile_count}"
 
@@ -305,6 +296,7 @@ def generate_html() -> str:
     display: flex;
     flex-direction: column;
     background: #ffffff;
+    font-family: Courier, "Courier New", monospace;
   }}
 
   .tile-tier-top {{
@@ -314,25 +306,40 @@ def generate_html() -> str:
   }}
 
   .tile-section-vowels {{
-    flex: 14.2;
-    padding: 0.04in 0.05in;
+    width: 61.75%;
+    flex-shrink: 0;
+    padding: 0.04in 0.045in;
     display: flex;
     align-items: center;
   }}
 
   .tile-section-power {{
-    flex: 9.0;
+    flex: 1;
     border-left: 0.85pt solid #666666;
     background: #f8f8f8;
-    padding: 0.03in 0.06in;
+    padding: 0.03in 0.045in;
     display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    gap: 0.05in;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+  }}
+
+  .power-row {{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    font-size: 16.5pt;
+    font-weight: 400;
+    line-height: 1.06;
+  }}
+
+  .power-row .tile {{
+    width: 0.245in;
   }}
 
   .tile-tier-bottom {{
-    padding: 0.045in 0.05in;
+    padding: 0.045in 0.045in;
     display: flex;
     align-items: stretch;
   }}
@@ -347,44 +354,8 @@ def generate_html() -> str:
 
   .vowels-grid {{
     grid-template-columns: repeat(15, 1fr);
-    font-size: 9.8pt;
-    line-height: 1.28;
-  }}
-
-  .power-blanks-grid {{
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: repeat(2, 1fr);
-    align-items: center;
-    justify-items: center;
-    font-size: 15pt;
-    font-weight: 400;
-    line-height: 1.06;
-    flex: 1;
-  }}
-
-  .power-letters-grid {{
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    align-items: center;
-    justify-items: center;
-    font-size: 15pt;
-    font-weight: 400;
-    line-height: 1.06;
-    flex: 4.3;
-  }}
-
-  .power-k-grid {{
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr;
-    align-items: center;
-    justify-items: center;
-    font-size: 15pt;
-    font-weight: 400;
-    line-height: 1.06;
-    flex: 1.1;
+    font-size: 11.5pt;
+    line-height: 1.24;
   }}
 
   .consonant-groups {{
@@ -400,8 +371,8 @@ def generate_html() -> str:
 
   .cons-group + .cons-group {{
     border-left: 0.5pt dashed #bbbbbb;
-    padding-left: 0.035in;
-    margin-left: 0.035in;
+    padding-left: 0.025in;
+    margin-left: 0.025in;
   }}
 
   .cons-grid {{
@@ -409,8 +380,8 @@ def generate_html() -> str:
     grid-template-rows: repeat(2, 1fr);
     align-items: center;
     justify-items: center;
-    font-size: 9.6pt;
-    line-height: 1.32;
+    font-size: 11.5pt;
+    line-height: 1.26;
     flex: 1;
   }}
 
@@ -491,10 +462,10 @@ def generate_html() -> str:
     padding: 0;
   }}
 
-  .col-rack  {{ width: 16%; }}
-  .col-play  {{ width: 22%; }}
-  .col-score {{ width: 13%; }}
-  .col-num   {{ width: 14%; }}
+  .col-rack  {{ width: 18%; }}
+  .col-play  {{ width: 24%; }}
+  .col-score {{ width: 11%; }}
+  .col-num   {{ width: 12%; }}
 
   .turn-row td {{
     height: 0.303in;
@@ -516,25 +487,12 @@ def generate_html() -> str:
 
   .score-top {{
     flex: 1;
-    position: relative;
     border-bottom: 0.5pt solid #888888;
     margin: 0 3pt;
   }}
 
   .score-bottom {{
     flex: 1;
-  }}
-
-  .plus5 {{
-    position: absolute;
-    top: 1pt;
-    right: -0.5pt;
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-    font-size: 5pt;
-    font-weight: 500;
-    color: #bcbcbc;
-    line-height: 1;
-    letter-spacing: -0.02em;
   }}
 
   .summary-row td {{
@@ -608,14 +566,11 @@ def generate_html() -> str:
             </div>
           </div>
           <div class="tile-section-power">
-            <div class="power-blanks-grid">
-              {build_tile_rows(power_blanks)}
+            <div class="power-row">
+              {build_tile_rows([power_row_1])}
             </div>
-            <div class="power-letters-grid">
-              {build_tile_rows(power_letters)}
-            </div>
-            <div class="power-k-grid">
-              {build_tile_rows(power_k)}
+            <div class="power-row">
+              {build_tile_rows([power_row_2])}
             </div>
           </div>
         </div>
