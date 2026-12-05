@@ -279,7 +279,7 @@ def generate_html() -> str:
 
   /* ---------------- LEFT COLUMN (BOARD + NOTES) ---------------- */
   .left-col {{
-    width: 3.15in;
+    width: 2.91in;
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
@@ -288,13 +288,13 @@ def generate_html() -> str:
   .board-table {{
     border-collapse: collapse;
     table-layout: fixed;
-    width: 3.15in;
+    width: 2.91in;
     border: 1pt solid #222222;
   }}
 
   .board-table td.sq {{
-    width: 0.21in;
-    height: 0.21in;
+    width: 0.194in;
+    height: 0.194in;
     border: 0.6pt solid #333333;
   }}
 
@@ -350,13 +350,13 @@ def generate_html() -> str:
     justify-content: center;
     align-items: center;
     width: 100%;
-    font-size: 16.5pt;
+    font-size: 17.5pt;
     font-weight: 400;
     line-height: 1.06;
   }}
 
   .power-row .tile {{
-    width: 0.24in;
+    width: 0.255in;
   }}
 
   .tile-cons-left {{
@@ -382,7 +382,7 @@ def generate_html() -> str:
 
   .vowels-grid {{
     grid-template-columns: repeat(15, 1fr);
-    font-size: 11.5pt;
+    font-size: 12.5pt;
     line-height: 1.24;
   }}
 
@@ -408,7 +408,7 @@ def generate_html() -> str:
     grid-template-rows: repeat(2, 1fr);
     align-items: center;
     justify-items: center;
-    font-size: 11.5pt;
+    font-size: 12.5pt;
     line-height: 1.26;
     flex: 1;
   }}
@@ -466,10 +466,10 @@ def generate_html() -> str:
     padding: 0;
   }}
 
-  .col-rack  {{ width: 18%; }}
-  .col-play  {{ width: 24%; }}
-  .col-score {{ width: 11%; }}
-  .col-num   {{ width: 12%; }}
+  .col-rack  {{ width: 22%; }}
+  .col-play  {{ width: 23%; }}
+  .col-score {{ width: 10.5%; }}
+  .col-num   {{ width: 11%; }}
 
   .turn-row td {{
     height: 0.31in;
