@@ -290,32 +290,25 @@ def generate_html() -> str:
     font-size: 6.8pt;
   }}
 
-  /* ---------------- TILE TRACKING (2-TIER) ---------------- */
+  /* ---------------- TILE TRACKING (2x2 ALIGNED GRID) ---------------- */
   .tile-tracker {{
     border: 1pt solid #222222;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 15fr 9fr;
     background: #ffffff;
     font-family: Courier, "Courier New", monospace;
   }}
 
-  .tile-tier-top {{
-    display: flex;
-    align-items: stretch;
-    border-bottom: 0.85pt solid #666666;
-  }}
-
   .tile-section-vowels {{
-    width: 61.75%;
-    flex-shrink: 0;
     padding: 0.04in 0.045in;
+    border-bottom: 0.85pt solid #666666;
     display: flex;
     align-items: center;
   }}
 
   .tile-section-power {{
-    flex: 1;
     border-left: 0.85pt solid #666666;
+    border-bottom: 0.85pt solid #666666;
     background: #f8f8f8;
     padding: 0.03in 0.045in;
     display: flex;
@@ -335,10 +328,17 @@ def generate_html() -> str:
   }}
 
   .power-row .tile {{
-    width: 0.245in;
+    width: 0.24in;
   }}
 
-  .tile-tier-bottom {{
+  .tile-cons-left {{
+    padding: 0.045in 0.045in;
+    display: flex;
+    align-items: stretch;
+  }}
+
+  .tile-cons-right {{
+    border-left: 0.5pt dashed #bbbbbb;
     padding: 0.045in 0.045in;
     display: flex;
     align-items: stretch;
@@ -557,25 +557,23 @@ def generate_html() -> str:
         </div>
       </div>
 
-      <!-- TILE TRACKING (2-TIER) -->
+      <!-- TILE TRACKING (2x2 ALIGNED GRID) -->
       <div class="tile-tracker">
-        <div class="tile-tier-top">
-          <div class="tile-section-vowels">
-            <div class="tile-grid vowels-grid">
-              {build_tile_rows(vowels_grid)}
-            </div>
+        <div class="tile-section-vowels">
+          <div class="tile-grid vowels-grid">
+            {build_tile_rows(vowels_grid)}
           </div>
-          <div class="tile-section-power">
-            <div class="power-row">
-              {build_tile_rows([power_row_1])}
-            </div>
-            <div class="power-row">
-              {build_tile_rows([power_row_2])}
-            </div>
+        </div>
+        <div class="tile-section-power">
+          <div class="power-row">
+            {build_tile_rows([power_row_1])}
+          </div>
+          <div class="power-row">
+            {build_tile_rows([power_row_2])}
           </div>
         </div>
 
-        <div class="tile-tier-bottom">
+        <div class="tile-cons-left">
           <div class="consonant-groups">
             <div class="cons-group cg-11">
               <div class="cons-grid">{build_tile_rows(cons_1)}</div>
@@ -583,6 +581,10 @@ def generate_html() -> str:
             <div class="cons-group cg-4">
               <div class="cons-grid">{build_tile_rows(cons_2)}</div>
             </div>
+          </div>
+        </div>
+        <div class="tile-cons-right">
+          <div class="consonant-groups">
             <div class="cons-group cg-4">
               <div class="cons-grid">{build_tile_rows(cons_3)}</div>
             </div>
