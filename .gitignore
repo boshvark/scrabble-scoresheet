@@ -1,0 +1,4 @@
+# Ignore generated HTML and PDF outputs.
+scoresheet.html
+*.pdf
+__pycache__/
