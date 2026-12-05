@@ -524,10 +524,6 @@ def generate_html() -> str:
 
   <!-- FULL-WIDTH HEADER -->
   <div class="header">
-    <div class="blank-boxes">
-      <div class="blank-box"></div>
-      <div class="blank-box"></div>
-    </div>
     <div class="header-fields">
       <div class="header-cell">
         <div class="field f-opponent">
@@ -569,6 +565,10 @@ def generate_html() -> str:
           <span class="field-line"></span>
         </div>
       </div>
+    </div>
+    <div class="blank-boxes">
+      <div class="blank-box"></div>
+      <div class="blank-box"></div>
     </div>
   </div>
 
