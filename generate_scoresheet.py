@@ -214,17 +214,18 @@ def generate_html() -> str:
   .header-fields {{
     flex: 1;
     min-width: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 0.48in;
+    display: grid;
+    grid-template-columns: 1fr 2.10in;
+    column-gap: 0.14in;
+    row-gap: 0.08in;
+    align-items: baseline;
   }}
 
-  .field-row {{
+  .header-cell {{
     display: flex;
     align-items: baseline;
     gap: 0.12in;
-    width: 100%;
+    min-width: 0;
   }}
 
   .field {{
@@ -247,26 +248,26 @@ def generate_html() -> str:
     min-width: 0.25in;
   }}
 
-  .f-opponent {{ flex: 3.45; }}
-  .f-no       {{ flex: 0.45; }}
-  .f-rating   {{ flex: 1.1; }}
+  .f-opponent {{ flex: 1; }}
+  .f-no       {{ flex: 0 0 0.52in; }}
+  .f-rating   {{ flex: 1; }}
 
-  .f-event    {{ flex: 1.85; }}
-  .f-lexicon  {{ flex: 1.15; }}
-  .f-round    {{ flex: 0.85; }}
-  .f-date     {{ flex: 1.65; }}
+  .f-event    {{ flex: 2.05; }}
+  .f-lexicon  {{ flex: 1.30; }}
+  .f-round    {{ flex: 0.95; }}
+  .f-date     {{ flex: 1; }}
 
   .order-choice {{
     display: flex;
     align-items: baseline;
-    gap: 0.12in;
-    font-size: 10.5pt;
-    padding-left: 0.04in;
+    gap: 0.14in;
+    font-size: 12.5pt;
+    padding-left: 0.06in;
     flex-shrink: 0;
   }}
 
   .order-choice sup {{
-    font-size: 6.8pt;
+    font-size: 8pt;
   }}
 
   /* ---------------- MAIN TWO-COLUMN BODY ---------------- */
@@ -528,7 +529,7 @@ def generate_html() -> str:
       <div class="blank-box"></div>
     </div>
     <div class="header-fields">
-      <div class="field-row">
+      <div class="header-cell">
         <div class="field f-opponent">
           <span class="field-label">Opponent:</span>
           <span class="field-line"></span>
@@ -537,6 +538,8 @@ def generate_html() -> str:
           <span class="field-label">#</span>
           <span class="field-line"></span>
         </div>
+      </div>
+      <div class="header-cell">
         <div class="field f-rating">
           <span class="field-label">Rating:</span>
           <span class="field-line"></span>
@@ -546,7 +549,7 @@ def generate_html() -> str:
           <span>2<sup>nd</sup></span>
         </div>
       </div>
-      <div class="field-row">
+      <div class="header-cell">
         <div class="field f-event">
           <span class="field-label">Event:</span>
           <span class="field-line"></span>
@@ -559,6 +562,8 @@ def generate_html() -> str:
           <span class="field-label">Round:</span>
           <span class="field-line"></span>
         </div>
+      </div>
+      <div class="header-cell">
         <div class="field f-date">
           <span class="field-label">Date:</span>
           <span class="field-line"></span>
