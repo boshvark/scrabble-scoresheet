@@ -70,7 +70,7 @@ def build_tile_rows(grid: list[list[str]]) -> str:
     return "".join(cells)
 
 
-def build_score_table_rows(num_turns: int = 20) -> str:
+def build_score_table_rows(num_turns: int = 18) -> str:
     """Build the turn rows and bottom summary rows for the right-side score table."""
     rows = []
     for turn in range(1, num_turns + 1):
@@ -129,31 +129,27 @@ def generate_html() -> str:
     power_row_1 = ["S", "S", "S", "S", "?", "?"]
     power_row_2 = ["J", "K", "Q", "X", "Z"]
 
-    # Arrange the 47 consonants in two rows, grouped by tile value (1 to 4 points).
-    cons_4 = [
-        ["F", "H", "V", "W", "Y"],
-        ["F", "H", "V", "W", "Y"],
+    # Arrange the 47 consonants in two rows: 15 columns of 1-2 point tiles (L, N, R, T, D, G) on the left and 3-4 point tiles on the right.
+    cons_1_2 = [
+        ["L", "L", "N", "N", "N", "R", "R", "R", "T", "T", "T", "D", "D", "G", "G"],
+        ["L", "L", "N", "N", "N", "R", "R", "R", "T", "T", "T", "D", "D", "G", ""],
     ]
     cons_3 = [
         ["B", "C", "M", "P"],
         ["B", "C", "M", "P"],
     ]
-    cons_2 = [
-        ["D", "D", "G", "G"],
-        ["D", "D", "G", ""],
-    ]
-    cons_1 = [
-        ["L", "L", "N", "N", "N", "R", "R", "R", "T", "T", "T"],
-        ["L", "L", "N", "N", "N", "R", "R", "R", "T", "T", "T"],
+    cons_4 = [
+        ["F", "H", "V", "W", "Y"],
+        ["F", "H", "V", "W", "Y"],
     ]
 
     # Verify that the tile grids contain all 100 standard English Scrabble tiles.
-    all_grids = [vowels_grid, [power_row_1, power_row_2], cons_4, cons_3, cons_2, cons_1]
+    all_grids = [vowels_grid, [power_row_1, power_row_2], cons_1_2, cons_3, cons_4]
     tile_count = sum(1 for g in all_grids for r in g for ch in r if ch)
     assert tile_count == 100, f"Expected 100 tiles, got {tile_count}"
 
     board_html = build_board_html()
-    score_rows_html = build_score_table_rows(20)
+    score_rows_html = build_score_table_rows(18)
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -186,6 +182,97 @@ def generate_html() -> str:
     width: 8.5in;
     height: 11in;
     padding: 0.34in 0.36in 0.34in 0.36in;
+    display: flex;
+    flex-direction: column;
+  }}
+
+  /* ---------------- FULL-WIDTH HEADER ---------------- */
+  .header {{
+    display: flex;
+    align-items: center;
+    gap: 0.16in;
+    height: 0.56in;
+    margin-bottom: 0.13in;
+    flex-shrink: 0;
+  }}
+
+  .blank-boxes {{
+    display: flex;
+    align-items: center;
+    gap: 0.09in;
+    flex-shrink: 0;
+  }}
+
+  .blank-box {{
+    width: 0.44in;
+    height: 0.44in;
+    border: 1.1pt solid #111111;
+    background: #ffffff;
+    box-shadow: 2.3pt 2.3pt 0 #9a9a9a;
+  }}
+
+  .header-fields {{
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 0.48in;
+  }}
+
+  .field-row {{
+    display: flex;
+    align-items: baseline;
+    gap: 0.12in;
+    width: 100%;
+  }}
+
+  .field {{
+    display: flex;
+    align-items: baseline;
+    gap: 0.04in;
+    min-width: 0;
+  }}
+
+  .field-label {{
+    font-weight: 700;
+    font-size: 10pt;
+    white-space: nowrap;
+  }}
+
+  .field-line {{
+    border-bottom: 0.9pt solid #222222;
+    height: 0.15in;
+    flex: 1;
+    min-width: 0.25in;
+  }}
+
+  .f-opponent {{ flex: 3.45; }}
+  .f-no       {{ flex: 0.45; }}
+  .f-rating   {{ flex: 1.1; }}
+
+  .f-event    {{ flex: 1.85; }}
+  .f-lexicon  {{ flex: 1.15; }}
+  .f-round    {{ flex: 0.85; }}
+  .f-date     {{ flex: 1.65; }}
+
+  .order-choice {{
+    display: flex;
+    align-items: baseline;
+    gap: 0.12in;
+    font-size: 10.5pt;
+    padding-left: 0.04in;
+    flex-shrink: 0;
+  }}
+
+  .order-choice sup {{
+    font-size: 6.8pt;
+  }}
+
+  /* ---------------- MAIN TWO-COLUMN BODY ---------------- */
+  .main-body {{
+    flex: 1;
+    min-height: 0;
     display: flex;
     gap: 0.15in;
   }}
@@ -221,73 +308,13 @@ def generate_html() -> str:
     margin-top: 0.16in;
   }}
 
-  /* ---------------- RIGHT COLUMN (TOP BLOCK + SCORE TABLE) ---------------- */
+  /* ---------------- RIGHT COLUMN (TILE TRACKER + SCORE TABLE) ---------------- */
   .right-col {{
     flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
-  }}
-
-  /* Top block matches the 3.15in height of the board on the left so the score table aligns with its bottom edge. */
-  .right-top {{
-    height: 3.15in;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-  }}
-
-  /* ---------------- HEADER ---------------- */
-  .header {{
-    display: flex;
-    flex-direction: column;
-    gap: 0.08in;
-    margin-bottom: 0.12in;
-  }}
-
-  .field-row {{
-    display: flex;
-    align-items: baseline;
-    gap: 0.12in;
-    width: 100%;
-  }}
-
-  .field {{
-    display: flex;
-    align-items: baseline;
-    gap: 0.04in;
-    min-width: 0;
-  }}
-
-  .field-label {{
-    font-weight: 700;
-    font-size: 10pt;
-    white-space: nowrap;
-  }}
-
-  .field-line {{
-    border-bottom: 0.9pt solid #222222;
-    height: 0.15in;
-    flex: 1;
-    min-width: 0.25in;
-  }}
-
-  .f-opponent {{ flex: 1; }}
-  .f-event    {{ flex: 1.85; }}
-  .f-round    {{ flex: 0.85; }}
-  .f-date     {{ flex: 1.25; }}
-
-  .order-choice {{
-    display: flex;
-    align-items: baseline;
-    gap: 0.12in;
-    font-size: 10.5pt;
-    padding-left: 0.04in;
-    flex-shrink: 0;
-  }}
-
-  .order-choice sup {{
-    font-size: 6.8pt;
+    justify-content: space-between;
   }}
 
   /* ---------------- TILE TRACKING (2x2 ALIGNED GRID) ---------------- */
@@ -297,6 +324,7 @@ def generate_html() -> str:
     grid-template-columns: 15fr 9fr;
     background: #ffffff;
     font-family: Courier, "Courier New", monospace;
+    flex-shrink: 0;
   }}
 
   .tile-section-vowels {{
@@ -385,14 +413,14 @@ def generate_html() -> str:
     flex: 1;
   }}
 
+  .cg-15 {{ flex: 15; }}
+  .cg-15 .cons-grid {{ grid-template-columns: repeat(15, 1fr); }}
+
   .cg-5  {{ flex: 5; }}
   .cg-5  .cons-grid {{ grid-template-columns: repeat(5, 1fr); }}
 
   .cg-4  {{ flex: 4; }}
   .cg-4  .cons-grid {{ grid-template-columns: repeat(4, 1fr); }}
-
-  .cg-11 {{ flex: 11; }}
-  .cg-11 .cons-grid {{ grid-template-columns: repeat(11, 1fr); }}
 
   .tile {{
     display: block;
@@ -400,33 +428,9 @@ def generate_html() -> str:
     user-select: none;
   }}
 
-  /* ---------------- BLANKS BAND ---------------- */
-  .blanks-band {{
-    flex: 1;
-    display: flex;
-    align-items: flex-start;
-    padding-top: 0.12in;
-    padding-left: 0.02in;
-  }}
-
-  .blank-boxes {{
-    display: flex;
-    align-items: center;
-    gap: 0.10in;
-  }}
-
-  .blank-box {{
-    width: 0.46in;
-    height: 0.46in;
-    border: 1.1pt solid #111111;
-    background: #ffffff;
-    box-shadow: 2.4pt 2.4pt 0 #9a9a9a;
-  }}
-
   /* ---------------- SCORE TABLE ---------------- */
   .score-table-wrap {{
-    flex: 1;
-    min-height: 0;
+    height: 6.71in;
     display: flex;
   }}
 
@@ -468,7 +472,7 @@ def generate_html() -> str:
   .col-num   {{ width: 12%; }}
 
   .turn-row td {{
-    height: 0.303in;
+    height: 0.31in;
   }}
 
   .turn-row td.col-num {{
@@ -496,7 +500,7 @@ def generate_html() -> str:
   }}
 
   .summary-row td {{
-    height: 0.29in;
+    height: 0.295in;
   }}
 
   .summary-label {{
@@ -517,46 +521,62 @@ def generate_html() -> str:
 <body>
 <div class="page">
 
-  <!-- LEFT COLUMN: BOARD AT TOP + OPEN SPACE BELOW -->
-  <div class="left-col">
-    <table class="board-table">
-      {board_html}
-    </table>
-    <div class="notes-area"></div>
-  </div>
-
-  <!-- RIGHT COLUMN: HEADER + TILE TRACKER + BLANKS BAND + SCORE TABLE -->
-  <div class="right-col">
-
-    <div class="right-top">
-      <!-- HEADER -->
-      <div class="header">
-        <div class="field-row">
-          <div class="field f-opponent">
-            <span class="field-label">Opponent:</span>
-            <span class="field-line"></span>
-          </div>
-          <div class="order-choice">
-            <span>1<sup>st</sup></span>
-            <span>2<sup>nd</sup></span>
-          </div>
+  <!-- FULL-WIDTH HEADER -->
+  <div class="header">
+    <div class="blank-boxes">
+      <div class="blank-box"></div>
+      <div class="blank-box"></div>
+    </div>
+    <div class="header-fields">
+      <div class="field-row">
+        <div class="field f-opponent">
+          <span class="field-label">Opponent:</span>
+          <span class="field-line"></span>
         </div>
-        <div class="field-row">
-          <div class="field f-event">
-            <span class="field-label">Event:</span>
-            <span class="field-line"></span>
-          </div>
-          <div class="field f-round">
-            <span class="field-label">Round:</span>
-            <span class="field-line"></span>
-          </div>
-          <div class="field f-date">
-            <span class="field-label">Date:</span>
-            <span class="field-line"></span>
-          </div>
+        <div class="field f-no">
+          <span class="field-label">#</span>
+          <span class="field-line"></span>
+        </div>
+        <div class="field f-rating">
+          <span class="field-label">Rating:</span>
+          <span class="field-line"></span>
+        </div>
+        <div class="order-choice">
+          <span>1<sup>st</sup></span>
+          <span>2<sup>nd</sup></span>
         </div>
       </div>
+      <div class="field-row">
+        <div class="field f-event">
+          <span class="field-label">Event:</span>
+          <span class="field-line"></span>
+        </div>
+        <div class="field f-lexicon">
+          <span class="field-label">Lexicon:</span>
+          <span class="field-line"></span>
+        </div>
+        <div class="field f-round">
+          <span class="field-label">Round:</span>
+          <span class="field-line"></span>
+        </div>
+        <div class="field f-date">
+          <span class="field-label">Date:</span>
+          <span class="field-line"></span>
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <!-- MAIN BODY: BOARD (TOP ALIGNED WITH TILE TRACKER) + RIGHT COLUMN -->
+  <div class="main-body">
+    <div class="left-col">
+      <table class="board-table">
+        {board_html}
+      </table>
+      <div class="notes-area"></div>
+    </div>
+
+    <div class="right-col">
       <!-- TILE TRACKING (2x2 ALIGNED GRID) -->
       <div class="tile-tracker">
         <div class="tile-section-vowels">
@@ -575,11 +595,8 @@ def generate_html() -> str:
 
         <div class="tile-cons-left">
           <div class="consonant-groups">
-            <div class="cons-group cg-11">
-              <div class="cons-grid">{build_tile_rows(cons_1)}</div>
-            </div>
-            <div class="cons-group cg-4">
-              <div class="cons-grid">{build_tile_rows(cons_2)}</div>
+            <div class="cons-group cg-15">
+              <div class="cons-grid">{build_tile_rows(cons_1_2)}</div>
             </div>
           </div>
         </div>
@@ -595,29 +612,25 @@ def generate_html() -> str:
         </div>
       </div>
 
-      <!-- OPEN SPACE BELOW TILE TRACKER -->
-      <div class="blanks-band"></div>
+      <!-- SCORE TABLE (18 PLAYS) -->
+      <div class="score-table-wrap">
+        <table class="score-table">
+          <thead>
+            <tr>
+              <th class="col-rack">Rack</th>
+              <th class="col-play">Play</th>
+              <th class="col-score">Score</th>
+              <th class="col-num bag-start">86</th>
+              <th class="col-score">Score</th>
+              <th class="col-play">Play</th>
+            </tr>
+          </thead>
+          <tbody>
+            {score_rows_html}
+          </tbody>
+        </table>
+      </div>
     </div>
-
-    <!-- SCORE TABLE (20 PLAYS, TOP ALIGNED WITH BOTTOM OF BOARD) -->
-    <div class="score-table-wrap">
-      <table class="score-table">
-        <thead>
-          <tr>
-            <th class="col-rack">Rack</th>
-            <th class="col-play">Play</th>
-            <th class="col-score">Score</th>
-            <th class="col-num bag-start">86</th>
-            <th class="col-score">Score</th>
-            <th class="col-play">Play</th>
-          </tr>
-        </thead>
-        <tbody>
-          {score_rows_html}
-        </tbody>
-      </table>
-    </div>
-
   </div>
 
 </div>
